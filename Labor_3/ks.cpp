@@ -13,10 +13,10 @@ int main()
 
 	do
 	{
-		cout << "a -  . . . " << endl;
-		cout << "b -  . . . " << endl;
-		cout << "c -  . . . " << endl;
-		cout << "d -  . . . " << endl;
+		cout << "a - Zinssatz" << endl;
+		cout << "b - Wurzelberechnung nach Heron" << endl;
+		cout << "c - ggT (groesster gemeinsamer Teiler)" << endl;
+		cout << "d - Nachbarn tauschen" << endl;
 		cout << "x - Programm beenden...." << endl << endl;
 		cout << "Ihre Wahl: ";
 		cin >> menu;
