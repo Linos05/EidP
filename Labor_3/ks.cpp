@@ -12,7 +12,7 @@ int main()
 	//Variablen Zinssatz
 	double startKapital = 0, endKapital = 0, jahre = 0, zinsSatz = 0, zielKapital = 0;
 	//variablen Wurzel nach Heron
-	double n = 0, xAlt = 0;
+	double n = 0, xAlt = 0, xNeu = 0, epsilon = 0, differenz = 0;
 	int iteration = 0;
 	//ggT
 	int ggTa = 0, ggTb = 0;                  // Eingaben
@@ -70,16 +70,25 @@ int main()
 			break;
 		case 'b': // Ihre Implementation von Punkt b
 			//Eingabe
-			std::cout << "Geben Sie die Zahl ein, aus der die Wurzel gezogen werden soll: " << std::endl;
+			std::cout << "Geben Sie den Radikanden ein (Zahl, aus der die Wurzel gezogen wird): " << std::endl;
 			std::cin >> n;
 
-			//Pruefung
+			//Pruefung Radikand
 			if (n < 0) {
 				std::cout << "Negative Zahlen haben keine reelle Quadratwurzel!" << std::endl;
 				break;
 			}
-			if (n == 0 || n == 1) {
+			if (n == 0) {
 				std::cout << "Wurzel von " << n << " = " << n << std::endl;
+				break;
+			}
+
+			std::cout << "Geben Sie die Genauigkeit Epsilon ein (z.B. 0.000001): " << std::endl;
+			std::cin >> epsilon;
+
+			//Pruefung Epsilon
+			if (epsilon <= 0) {
+				std::cout << "Epsilon muss groesser als 0 sein!" << std::endl;
 				break;
 			}
 
@@ -89,16 +98,22 @@ int main()
 
 			//Praezision
 			std::cout << std::fixed << std::setprecision(10);
+			std::cout << "Start:       " << xAlt << std::endl;
 
-			//Iterationsprozess (Abbruch, wenn xAlt^2 relativ nah genug an n liegt)
-			while (std::fabs(xAlt * xAlt - n) >= 1e-10 * n)
+			//Iterationsprozess (Abbruch, wenn |xNeu - xAlt| < epsilon)
+			do
 			{
-				xAlt = (xAlt + n / xAlt) / 2;
+				xNeu = (xAlt + n / xAlt) / 2;
 				iteration++;
-				std::cout << "Iteration " << iteration << ": " << xAlt << std::endl;
-			}
+				differenz = std::fabs(xNeu - xAlt);
+				std::cout << "Iteration " << iteration << ": " << xNeu
+					<< "   (Differenz: " << differenz << ")" << std::endl;
+				xAlt = xNeu;
+			} while (differenz >= epsilon);
 
-			std::cout << "Wurzel von " << n << " = " << xAlt << std::endl;
+			//Ausgabe mit Kontrolle
+			std::cout << "Wurzel von " << n << " nach Heron = " << xNeu << std::endl;
+			std::cout << "Kontrolle sqrt(" << n << ")       = " << std::sqrt(n) << std::endl;
 			break;
 		case 'c': // Ihre Implementation von Punkt c
 			std::cout << "Geben Sie die erste ganze Zahl ein: " << std::endl;
