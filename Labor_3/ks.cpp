@@ -14,6 +14,10 @@ int main()
 	//variablen Wurzel nach Heron
 	double n = 0, xAlt = 0;
 	int iteration = 0;
+	//ggT
+	int ggTa = 0, ggTb = 0;                  // Eingaben
+	int ggTx = 0, ggTy = 0;                  // Arbeitskopien (Subtraktionsverfahren)
+	int ggTp = 0, ggTq = 0, ggTrest = 0;     // Kontrolle (Modulo)
 
 	do
 	{
@@ -93,6 +97,38 @@ int main()
 			std::cout << "Wurzel von " << n << " = " << xAlt << std::endl;
 			break;
 		case 'c': // Ihre Implementation von Punkt c
+			std::cout << "Geben Sie die erste ganze Zahl ein: " << std::endl;
+			std::cin >> ggTa;
+			std::cout << "Geben Sie die zweite ganze Zahl ein: " << std::endl;
+			std::cin >> ggTb;
+
+			//Pruefung
+			if (ggTa <= 0 || ggTb <= 0) {
+				std::cout << "Beide Zahlen muessen positiv sein!" << std::endl;
+				break;
+			}
+
+			//Euklid mit Subtraktion
+			ggTx = ggTa;
+			ggTy = ggTb;
+			while (ggTx != ggTy) {
+				if (ggTx > ggTy) {
+					ggTx = ggTx - ggTy;
+				} else {
+					ggTy = ggTy - ggTx;
+				}
+			}
+			std::cout << "ggT(" << ggTa << ", " << ggTb << ") = " << ggTx << std::endl;
+
+			//Kontrolle mit dem kuerzeren Verfahren (Modulo)
+			ggTp = ggTa;
+			ggTq = ggTb;
+			while (ggTq != 0) {
+				ggTrest = ggTp % ggTq;
+				ggTp = ggTq;
+				ggTq = ggTrest;
+			}
+			std::cout << "Kontrolle (Modulo): " << ggTp << std::endl;
 			break;
 		case 'd': // Ihre Implementation von Punkt d
 			break;
