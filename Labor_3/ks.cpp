@@ -18,6 +18,10 @@ int main()
 	int ggTa = 0, ggTb = 0;                  // Eingaben
 	int ggTx = 0, ggTy = 0;                  // Arbeitskopien (Subtraktionsverfahren)
 	int ggTp = 0, ggTq = 0, ggTrest = 0;     // Kontrolle (Modulo)
+	//Nachbarn tauschen
+	const int MAX_ELEMENTE = 10;             // maximale Anzahl der Arrayelemente
+	int feld[MAX_ELEMENTE];
+	int anzahl = 0, tausch = 0, i = 0;
 
 	do
 	{
@@ -131,6 +135,58 @@ int main()
 			std::cout << "Kontrolle (Modulo): " << ggTp << std::endl;
 			break;
 		case 'd': // Ihre Implementation von Punkt d
+			//Eingabe der Anzahl
+			std::cout << "Wie viele Werte moechten Sie eingeben (1 bis " << MAX_ELEMENTE << ")? " << std::endl;
+			std::cin >> anzahl;
+			if (std::cin.fail()) {
+				std::cin.clear();
+				std::cin.ignore(10000, '\n');
+				std::cout << "Ungueltige Eingabe!" << std::endl;
+				break;
+			}
+
+			//Pruefung
+			if (anzahl < 1 || anzahl > MAX_ELEMENTE) {
+				std::cout << "Die Anzahl muss zwischen 1 und " << MAX_ELEMENTE << " liegen!" << std::endl;
+				break;
+			}
+
+			//Array fuellen
+			for (i = 0; i < anzahl; i++) {
+				std::cout << "Wert " << i + 1 << ": ";
+				std::cin >> feld[i];
+				if (std::cin.fail()) {
+					std::cin.clear();
+					std::cin.ignore(10000, '\n');
+					std::cout << "Ungueltige Eingabe!" << std::endl;
+					anzahl = 0;                      // Abbruch, nichts ausgeben
+					break;
+				}
+			}
+			if (anzahl == 0) {
+				break;
+			}
+
+			//Ausgabe vorher
+			std::cout << "vorher:  ";
+			for (i = 0; i < anzahl; i++) {
+				std::cout << std::setw(6) << feld[i];
+			}
+			std::cout << std::endl;
+
+			//Nachbarn paarweise tauschen (bei ungerader Anzahl bleibt das letzte Element stehen)
+			for (i = 0; i + 1 < anzahl; i = i + 2) {
+				tausch = feld[i];
+				feld[i] = feld[i + 1];
+				feld[i + 1] = tausch;
+			}
+
+			//Ausgabe nachher
+			std::cout << "nachher: ";
+			for (i = 0; i < anzahl; i++) {
+				std::cout << std::setw(6) << feld[i];
+			}
+			std::cout << std::endl;
 			break;
 		case 'x': // Programmende
 			programmende = true;
