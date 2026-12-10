@@ -9,8 +9,11 @@ int main()
 	char menu = 'x';
 	bool programmende = false;
 	// hier alle weiteren Variablen einfuegen
-    //Variablen Zinssatz
-    double startKapital = 0, endKapital = 0, jahre = 0, zinsSatz = 0, zielKapital;
+	//Variablen Zinssatz
+	double startKapital = 0, endKapital = 0, jahre = 0, zinsSatz = 0, zielKapital = 0;
+	//variablen Wurzel nach Heron
+	double n = 0, xAlt = 0;
+	int iteration = 0;
 
 	do
 	{
@@ -21,34 +24,34 @@ int main()
 		std::cout << "x - Programm beenden...." << std::endl << std::endl;
 		std::cout << "Ihre Wahl: ";
 		std::cin >> menu;
-		if 
-			(std::cin.fail()) {
-        	std::cin.clear();                        // Fehlerzustand zuruecksetzen
-            std::cin.ignore(10000, '\n');            // falsche Eingabe verwerfen
-            std::cout << "Ungueltige Eingabe!" << std::endl;
-            break;                                   // zurueck zum Menue
-            }
+		if (std::cin.fail()) {
+			std::cin.clear();                        // Fehlerzustand zuruecksetzen
+			std::cin.ignore(10000, '\n');            // falsche Eingabe verwerfen
+			std::cout << "Ungueltige Eingabe!" << std::endl;
+			continue;                                // zurueck zum Menue
+		}
 
 		switch (menu)
 		{
 		case 'a': // Ihre Implementation von Punkt a
-            //Eingabe
-            std::cout << "Geben Sie ihr Startkapital in Euro ein: " << std::endl;
-            std::cin >> startKapital;
+			//Eingabe
+			std::cout << "Geben Sie ihr Startkapital in Euro ein: " << std::endl;
+			std::cin >> startKapital;
 			std::cout << "Geben Sie einen Zinssatz als Dezimnalzahl an (4% = 0.04): " << std::endl;
 			std::cin >> zinsSatz;
 
 			//Pruefung
 			if (startKapital <= 0 || zinsSatz <= 0) {
-				std::cout << "Kapital und Zinssatz muessen positiv sein!" << std::endl;	
+				std::cout << "Kapital und Zinssatz muessen positiv sein!" << std::endl;
 				break;
 			}
 
 			endKapital = startKapital;
-    		zielKapital = 2 * startKapital;
-    		jahre = 0;
-			
+			zielKapital = 2 * startKapital;
+			jahre = 0;
+
 			//Berechnung
+			std::cout << std::fixed << std::setprecision(2);
 			while (endKapital <= zielKapital) {
 				endKapital = endKapital + endKapital * zinsSatz;
 				jahre = jahre + 1;
@@ -58,8 +61,36 @@ int main()
 			std::cout << "Nach " << jahre << " Jahren wurden " << endKapital << " Euro erreicht." << std::endl;
 			break;
 		case 'b': // Ihre Implementation von Punkt b
+			//Eingabe
+			std::cout << "Geben Sie die Zahl ein, aus der die Wurzel gezogen werden soll: " << std::endl;
+			std::cin >> n;
 
-		
+			//Pruefung
+			if (n < 0) {
+				std::cout << "Negative Zahlen haben keine reelle Quadratwurzel!" << std::endl;
+				break;
+			}
+			if (n == 0 || n == 1) {
+				std::cout << "Wurzel von " << n << " = " << n << std::endl;
+				break;
+			}
+
+			//Startwert
+			xAlt = n / 2;
+			iteration = 0;
+
+			//Praezision
+			std::cout << std::fixed << std::setprecision(10);
+
+			//Iterationsprozess (Abbruch, wenn xAlt^2 relativ nah genug an n liegt)
+			while (std::fabs(xAlt * xAlt - n) >= 1e-10 * n)
+			{
+				xAlt = (xAlt + n / xAlt) / 2;
+				iteration++;
+				std::cout << "Iteration " << iteration << ": " << xAlt << std::endl;
+			}
+
+			std::cout << "Wurzel von " << n << " = " << xAlt << std::endl;
 			break;
 		case 'c': // Ihre Implementation von Punkt c
 			break;
