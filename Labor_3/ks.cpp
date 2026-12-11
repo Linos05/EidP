@@ -59,14 +59,14 @@ int main()
 			jahre = 0;
 
 			//Berechnung
-			std::cout << std::fixed << std::setprecision(2);
-			while (endKapital <= zielKapital) {
+			std::cout << std::fixed << std::setprecision(2); //Ausgabe in Festkommaschreibweise mit 2 Nachkommastellen (gerundet)
+			while (endKapital < zielKapital) {
 				endKapital = endKapital + endKapital * zinsSatz;
 				jahre = jahre + 1;
 				std::cout << "Jahr " << jahre << ": " << endKapital << " Euro" << std::endl;
 			}
 
-			std::cout << "Nach " << jahre << " Jahren wurden " << endKapital << " Euro erreicht." << std::endl;
+			std::cout << "Nach " << jahre << " Jahr/en wurden " << endKapital << " Euro erreicht." << std::endl;
 			break;
 		case 'b': // Ihre Implementation von Punkt b
 			//Eingabe
@@ -174,26 +174,26 @@ int main()
 					std::cin.clear();
 					std::cin.ignore(10000, '\n');
 					std::cout << "Ungueltige Eingabe!" << std::endl;
-					anzahl = 0;                      // Abbruch, nichts ausgeben
-					break;
+					anzahl = 0;                      // Fehler merken: break beendet nur die for Schleife
+					break;							 // Schleife verlassen
 				}
 			}
-			if (anzahl == 0) {
+			if (anzahl == 0) {						// Fehler beim einlesen aufgetreten? Dann nicht mit halb gefuelltem Array weiteremachen
 				break;
 			}
 
 			//Ausgabe vorher
 			std::cout << "vorher:  ";
 			for (i = 0; i < anzahl; i++) {
-				std::cout << std::setw(6) << feld[i];
+				std::cout << std::setw(6) << feld[i]; //Jede Zahl rechtsbuendig in einem Feld von 6 Zeichen ausgeben (damit die Werte in Spalten stehen)
 			}
 			std::cout << std::endl;
 
 			//Nachbarn paarweise tauschen (bei ungerader Anzahl bleibt das letzte Element stehen)
 			for (i = 0; i + 1 < anzahl; i = i + 2) {
-				tausch = feld[i];
-				feld[i] = feld[i + 1];
-				feld[i + 1] = tausch;
+				tausch = feld[i]; 				// linkes Element in der Hilfsvariable sichern
+				feld[i] = feld[i + 1];			// rechtes Element an die linke Stelle kopieren
+				feld[i + 1] = tausch;			// gesichertes linkes Element an die rechte Stelle schreiben
 			}
 
 			//Ausgabe nachher
